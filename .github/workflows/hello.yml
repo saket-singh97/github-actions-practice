@@ -28,7 +28,7 @@ jobs:
           grep PRETTY_NAME /etc/os-release
 
       - name: Run my script
-        run: bash hello.sh
+        run: sh hello.sh
 
       - name: Last step
         run: echo "I run only if every step above passed"
