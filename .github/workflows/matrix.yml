@@ -28,3 +28,6 @@ jobs:
 
       - name: Read a TOML file
         run: python -c "import tomllib; print('tomllib works')"
+
+      - name: Pretend to run tests
+        run: sleep 30
