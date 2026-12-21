@@ -10,9 +10,13 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: true
       matrix:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.11", "3.12"]
+        exclude:
+          - os: windows-latest
+            python-version: "3.10"
     steps:
       - name: Install Python
         uses: actions/setup-python@v7
@@ -21,3 +25,6 @@ jobs:
 
       - name: Which Python?
         run: python --version
+
+      - name: Read a TOML file
+        run: python -c "import tomllib; print('tomllib works')"
