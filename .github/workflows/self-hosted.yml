@@ -6,7 +6,7 @@ on:
 
 jobs:
   laptop:
-    runs-on: self-hosted
+    runs-on: [self-hosted, wsl-ubuntu]
     steps:
       - name: Where am I?
         run: |
