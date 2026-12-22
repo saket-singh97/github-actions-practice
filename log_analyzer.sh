@@ -25,7 +25,7 @@ REPORT="log_report_${TODAY}.txt"
 # grep exits with 1 when nothing matches, || true keeps set -e from stopping the script
 
 error_count() {
-  grep -cE "ERROR|Failed" "$LOG_FILE" || true
+  grep -cE "ERR0R|Failed" "$LOG_FILE" || true
 }
 
 critical_events() {
